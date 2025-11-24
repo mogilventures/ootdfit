@@ -92,7 +92,7 @@ Make it look like a high-end fashion magazine mood board with clean layout and g
 
       // Make the API call using Gemini
       const genResponse = await ai.models.generateContent({
-        model: "gemini-2.5-flash-image-preview",
+        model: "gemini-3-pro-image-preview",
         contents,
       });
 

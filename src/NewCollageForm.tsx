@@ -383,7 +383,6 @@ export function NewCollageForm({ onBack, onCollageCreated }: NewCollageFormProps
               </div>
             ) : (
               <div className="space-y-3 sm:space-y-4">
-                <div className="text-3xl sm:text-4xl">📸</div>
                 <div>
                   <p className="text-primary hover:text-primary-hover transition-colors font-semibold text-base sm:text-lg">
                     <span className="sm:hidden">Tap to upload</span>
@@ -551,7 +550,7 @@ export function NewCollageForm({ onBack, onCollageCreated }: NewCollageFormProps
                         }}
                       >
                         <div className="space-y-1">
-                          <div className="text-sm sm:text-base">📷 Upload Product Image</div>
+                          <div className="text-sm sm:text-base">Upload Product Image</div>
                           <div className="text-xs">
                             <span className="sm:hidden">Tap to browse</span>
                             <span className="hidden sm:inline">Click to browse or drag & drop</span>
@@ -640,7 +639,7 @@ export function NewCollageForm({ onBack, onCollageCreated }: NewCollageFormProps
               </div>
 
               {/* Typography Section */}
-              <div className="border-l-4 border-blue-500 pl-4">
+              <div className="border-l-4 border-secondary pl-4">
                 <h3 className="text-lg font-medium text-gray-800 mb-3">Text & Labels</h3>
                 <div className="space-y-4">
                   <div className="flex items-center space-x-3">
@@ -698,7 +697,7 @@ export function NewCollageForm({ onBack, onCollageCreated }: NewCollageFormProps
               </div>
 
               {/* Layout Section */}
-              <div className="border-l-4 border-green-500 pl-4">
+              <div className="border-l-4 border-primary pl-4">
                 <h3 className="text-lg font-medium text-gray-800 mb-3">Layout & Composition</h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
@@ -738,7 +737,7 @@ export function NewCollageForm({ onBack, onCollageCreated }: NewCollageFormProps
               </div>
 
               {/* Background & Effects Section */}
-              <div className="border-l-4 border-purple-500 pl-4">
+              <div className="border-l-4 border-secondary pl-4">
                 <h3 className="text-lg font-medium text-gray-800 mb-3">Background & Effects</h3>
                 <div className="space-y-4">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

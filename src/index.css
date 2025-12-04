@@ -3,12 +3,12 @@
 @tailwind utilities;
 
 :root {
-  --color-light: #ffffff;
-  --color-dark: #171717;
+  --color-light: #fafaf9;
+  --color-dark: #1c1917;
 }
 
 .accent-text {
-  @apply text-slate-600;
+  @apply text-stone-600;
 }
 
 body {

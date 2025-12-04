@@ -95,7 +95,7 @@ export function CollageDetails({ collageId, onBack }: CollageDetailsProps) {
               <div className="flex flex-col sm:flex-row gap-2 sm:gap-3 mt-3 sm:mt-4">
                 <button
                   onClick={exportForInstagram}
-                  className="w-full sm:flex-1 px-3 sm:px-4 py-3 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-lg hover:from-purple-600 hover:to-pink-600 active:from-purple-700 active:to-pink-700 transition-colors font-semibold text-xs sm:text-sm min-h-[44px] touch-manipulation"
+                  className="w-full sm:flex-1 px-3 sm:px-4 py-3 bg-primary text-white rounded-lg hover:bg-primary-hover active:bg-primary-hover transition-colors font-semibold text-xs sm:text-sm min-h-[44px] touch-manipulation"
                 >
                   Export for Instagram
                 </button>

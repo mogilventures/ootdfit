@@ -41,9 +41,11 @@ function Content() {
   }
 
   return (
-    <div className="max-w-6xl mx-auto px-1 sm:px-0">
+    <div className="w-full">
       <Authenticated>
-        <Dashboard />
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <Dashboard />
+        </div>
       </Authenticated>
 
       <Unauthenticated>
@@ -51,7 +53,7 @@ function Content() {
           {/* Hero Section */}
           <div className="relative bg-gradient-to-r from-primary/5 via-primary/10 to-primary/5 py-12 sm:py-16 mb-8 sm:mb-12">
             <div className="absolute inset-0 bg-white/50"></div>
-            <div className="relative z-10 text-center px-4 sm:px-6">
+            <div className="relative z-10 text-center px-4 sm:px-6 max-w-7xl mx-auto">
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-4 sm:mb-6 leading-tight">
                 Transform Your Outfit Photos Into
                 <span className="text-primary block mt-2">Stunning Fashion Collages</span>
@@ -63,13 +65,13 @@ function Content() {
                 onClick={() => setIsAuthModalOpen(true)}
                 className="inline-flex items-center px-8 py-4 text-lg font-semibold text-white bg-primary hover:bg-primary-hover rounded-xl shadow-lg hover:shadow-xl transition-all duration-200 transform hover:scale-105"
               >
-                Get Started - It's Free ✨
+                Get Started - It's Free
               </button>
               <p className="text-sm text-gray-500 mt-4">No credit card required • Takes 30 seconds</p>
             </div>
           </div>
 
-          <div className="px-4 sm:px-6 pb-12">
+          <div className="pb-12">
             <ExampleShowcase
               onGetStarted={() => setIsAuthModalOpen(true)}
             />

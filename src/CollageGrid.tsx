@@ -21,7 +21,6 @@ export function CollageGrid({ collages, onViewCollage }: CollageGridProps) {
   if (collages.length === 0) {
     return (
       <div className="text-center py-12">
-        <div className="text-6xl mb-4">👗</div>
         <h3 className="text-xl font-semibold text-gray-600 mb-2">No collages yet</h3>
         <p className="text-gray-500">Create your first OOTD collage to get started!</p>
       </div>
@@ -51,7 +50,7 @@ export function CollageGrid({ collages, onViewCollage }: CollageGridProps) {
               />
             ) : (
               <div className="w-full h-full flex items-center justify-center">
-                <div className="text-4xl">👗</div>
+                <div className="text-4xl"></div>
               </div>
             )}
             
@@ -67,7 +66,6 @@ export function CollageGrid({ collages, onViewCollage }: CollageGridProps) {
             {collage.status === "failed" && (
               <div className="absolute inset-0 bg-red-500/20 flex items-center justify-center">
                 <div className="text-red-600 text-center">
-                  <div className="text-2xl mb-1">⚠️</div>
                   <p className="text-sm">Failed</p>
                 </div>
               </div>

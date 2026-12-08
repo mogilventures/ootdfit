@@ -11,14 +11,21 @@
 # VITE_CONVEX_URL the Vercel environment provides.
 set -eu
 
-if [ "${VERCEL_ENV:-}" = "production" ]; then
+# Fail closed: if Vercel ever stops exposing VERCEL_ENV, a production build must
+# not quietly skip the Convex deploy.
+if [ -z "${VERCEL_ENV:-}" ]; then
+  echo "vercel-build: VERCEL_ENV is not set; refusing to guess whether this is production." >&2
+  exit 1
+fi
+
+if [ "$VERCEL_ENV" = "production" ]; then
   exec npx convex deploy --cmd 'npm run build'
 fi
 
 if [ -z "${VITE_CONVEX_URL:-}" ]; then
-  echo "vercel-build: VITE_CONVEX_URL is not set for VERCEL_ENV=${VERCEL_ENV:-unset}; the site would have no Convex backend." >&2
+  echo "vercel-build: VITE_CONVEX_URL is not set for VERCEL_ENV=$VERCEL_ENV; the site would have no Convex backend." >&2
   exit 1
 fi
 
-echo "vercel-build: VERCEL_ENV=${VERCEL_ENV:-unset}, skipping convex deploy and running the Vite build only."
+echo "vercel-build: VERCEL_ENV=$VERCEL_ENV, skipping convex deploy and running the Vite build only."
 exec npm run build

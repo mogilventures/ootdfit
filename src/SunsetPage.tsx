@@ -9,7 +9,7 @@ const SETUP_LINES: Array<{ command: string; note?: string }> = [
   { command: "cd ootdfit && npm install" },
   { command: "npx convex dev --once", note: "creates your Convex deployment" },
   { command: "npx @convex-dev/auth", note: "sets up sign-in keys" },
-  { command: "npx convex env set GOOGLE_AI_API_KEY <your-key>" },
+  { command: "npx convex env set GOOGLE_AI_API_KEY YOUR_GEMINI_API_KEY" },
   { command: "npm run dev" },
 ];
 

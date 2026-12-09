@@ -15,6 +15,11 @@
 # Convex deploy (for example if Vercel stops exposing VERCEL_ENV).
 set -eu
 
+# ootdfit.com is no longer hosted: every Vercel build of this project serves the
+# static sunset page (src/SunsetPage.tsx) instead of the app. Self-hosters who
+# deploy their own copy to Vercel should delete this line.
+export VITE_SUNSET_PLACEHOLDER=1
+
 case "${VERCEL_ENV:-}" in
   production)
     exec npx convex deploy --cmd 'npm run build'

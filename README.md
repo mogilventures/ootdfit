@@ -41,7 +41,7 @@ The app opens at http://localhost:5173. Create an account (email and password), 
 
 ### Gemini model
 
-`convex/googleAI.ts` asks for `gemini-3-pro-image-preview`, the model the hosted app used. Google has deprecated that preview model and lists `gemini-3-pro-image` as its replacement (see the [Gemini API changelog](https://ai.google.dev/gemini-api/docs/changelog)). If generation fails with a model-not-found error, change the `model` in `convex/googleAI.ts` to `gemini-3-pro-image` and run `npx convex dev --once` again.
+`convex/googleAI.ts` asks for `gemini-3-pro-image-preview`, the model the hosted app used. Google has deprecated that preview model, scheduled its shutdown for June 25, 2026, and lists `gemini-3-pro-image` as its replacement (see the [Gemini API changelog](https://ai.google.dev/gemini-api/docs/changelog)). Before step 1 above, change the `model` in `convex/googleAI.ts` to `gemini-3-pro-image`.
 
 ### Environment variables
 

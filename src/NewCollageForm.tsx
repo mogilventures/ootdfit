@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { useMutation } from "convex/react";
 import { api } from "../convex/_generated/api";
+import type { Id } from "../convex/_generated/dataModel";
 import { toast } from "sonner";
 
 interface Product {
@@ -9,7 +10,7 @@ interface Product {
   url: string;
   imageFile?: File;
   imagePreview?: string;
-  imageId?: string;
+  imageId?: Id<"_storage">;
 }
 
 interface AdvancedOptions {
@@ -271,7 +272,7 @@ export function NewCollageForm({ onBack, onCollageCreated }: NewCollageFormProps
       // Upload product images
       const productsWithImages = await Promise.all(
         validProducts.map(async (product) => {
-          let imageId: string | undefined = undefined;
+          let imageId: Id<"_storage"> | undefined = undefined;
 
           if (product.imageFile) {
             try {
@@ -301,18 +302,19 @@ export function NewCollageForm({ onBack, onCollageCreated }: NewCollageFormProps
       );
 
       // Filter advanced options to only include non-default values
-      const filteredAdvancedOptions: Partial<AdvancedOptions> = {};
+      const filteredEntries: Record<string, string | boolean | undefined> = {};
       Object.entries(advancedOptions).forEach(([key, value]) => {
         if (key === 'showLabels' && value !== true) {
-          filteredAdvancedOptions[key as keyof AdvancedOptions] = value;
+          filteredEntries[key] = value;
         } else if (key === 'texture' && value === true) {
-          filteredAdvancedOptions[key as keyof AdvancedOptions] = value;
+          filteredEntries[key] = value;
         } else if (key === 'decorativeElements' && value === true) {
-          filteredAdvancedOptions[key as keyof AdvancedOptions] = value;
+          filteredEntries[key] = value;
         } else if (typeof value === 'string' && value !== 'default' && value !== 'none') {
-          filteredAdvancedOptions[key as keyof AdvancedOptions] = value;
+          filteredEntries[key] = value;
         }
       });
+      const filteredAdvancedOptions = filteredEntries as Partial<AdvancedOptions>;
 
       // Create collage
       await createCollage({

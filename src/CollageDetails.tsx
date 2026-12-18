@@ -62,8 +62,6 @@ export function CollageDetails({ collageId, onBack }: CollageDetailsProps) {
 
   const exportForTikTok = () => {
     if (collage.collageImageUrl) {
-      // For now, we'll download the same image
-      // In a real implementation, you'd resize to 1080x1920
       downloadImage(collage.collageImageUrl, `ootd-collage-tiktok-${Date.now()}.png`);
     }
   };

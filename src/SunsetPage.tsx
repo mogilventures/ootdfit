@@ -13,10 +13,6 @@ const SETUP_LINES: Array<{ command: string; note?: string }> = [
   { command: "npm run dev" },
 ];
 
-/**
- * Static page served at ootdfit.com now that the hosted app is shut down.
- * It must not talk to Convex: no client, no queries, no auth.
- */
 export function SunsetPage() {
   return (
     <div className="min-h-screen flex flex-col bg-gradient-to-br from-gray-50 to-white select-text">

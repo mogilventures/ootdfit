@@ -4,8 +4,6 @@ import { v } from "convex/values";
 import { internalAction } from "./_generated/server";
 import { internal } from "./_generated/api";
 import { GoogleGenAI } from "@google/genai";
-// Note: Sharp image processing removed due to Convex runtime compatibility issues
-// For now, we'll use the raw image data from Gemini
 
 export const generateCollageWithGoogle = internalAction({
   args: { collageId: v.id("collages") },
@@ -19,7 +17,6 @@ export const generateCollageWithGoogle = internalAction({
         throw new Error("Collage not found");
       }
 
-      // Setup API key
       const apiKey = process.env.GOOGLE_AI_API_KEY;
       if (!apiKey) {
         throw new Error("GOOGLE_AI_API_KEY is not set. Please configure your Convex env.");
@@ -27,18 +24,15 @@ export const generateCollageWithGoogle = internalAction({
 
       const ai = new GoogleGenAI({ apiKey });
 
-      // Get the original image from storage
       const originalImageUrl = await ctx.storage.getUrl(collage.originalImageId);
       if (!originalImageUrl) {
         throw new Error("Original image not found");
       }
 
-      // Fetch the original image and convert to base64
       const imageResponse = await fetch(originalImageUrl);
       const imageBuffer = await imageResponse.arrayBuffer();
       const base64Image = Buffer.from(imageBuffer).toString('base64');
 
-      // Fetch product images if available
       const productImages = [];
       if (collage.products) {
         for (const product of collage.products) {
@@ -63,7 +57,6 @@ export const generateCollageWithGoogle = internalAction({
         }
       }
 
-      // Enhanced prompt for better collage generation
       let enhancementPrompt = `${collage.prompt}
 ${productImages.length > 0 ? `
 ADDITIONAL IMAGES PROVIDED: You have been provided with individual product images for specific items (${productImages.length} images). Use these as precise visual references to ensure accurate representation of each item and prevent adding items not actually present.` : ''}
@@ -78,7 +71,6 @@ Please create a stylish fashion mood board collage that incorporates elements fr
 
 Make it look like a high-end fashion magazine mood board with clean layout and good composition.`;
 
-      // Prepare content with text prompt and base64 image
       const contents = [
         { text: enhancementPrompt },
         {
@@ -90,7 +82,6 @@ Make it look like a high-end fashion magazine mood board with clean layout and g
         ...productImages,
       ];
 
-      // Make the API call using Gemini
       const genResponse = await ai.models.generateContent({
         model: "gemini-3-pro-image-preview",
         contents,
@@ -103,7 +94,6 @@ Make it look like a high-end fashion magazine mood board with clean layout and g
       const candidates = genResponse.candidates ?? [];
       if (candidates.length === 0) throw new Error("Gemini returned no candidates");
 
-      // Find first inlineData part with image data (based on working example)
       let b64Out: string | null = null;
       const parts: Array<any> = candidates[0].content?.parts ?? [];
       for (const part of parts) {
@@ -116,14 +106,11 @@ Make it look like a high-end fashion magazine mood board with clean layout and g
 
       if (!b64Out) throw new Error("Gemini response did not include image data");
 
-      // Convert base64 to blob (simplified version without Sharp due to Convex limitations)
       const generatedImageBuffer = Buffer.from(b64Out, 'base64');
       const blob = new Blob([new Uint8Array(generatedImageBuffer)], { type: "image/png" });
       
-      // Store the generated image
       const collageImageId = await ctx.storage.store(blob);
 
-      // Update collage status
       await ctx.runMutation(internal.collages.updateCollageStatus, {
         collageId: args.collageId,
         status: "completed",

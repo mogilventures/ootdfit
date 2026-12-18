@@ -39,7 +39,6 @@ export function NewCollageForm({ onBack, onCollageCreated }: NewCollageFormProps
   const [style, setStyle] = useState("Creative & cute with handwritten notes");
   const [isUploading, setIsUploading] = useState(false);
 
-  // Advanced options state
   const [isAdvancedExpanded, setIsAdvancedExpanded] = useState(false);
   const [advancedOptions, setAdvancedOptions] = useState<AdvancedOptions>({
     colorPalette: 'default',
@@ -255,7 +254,6 @@ export function NewCollageForm({ onBack, onCollageCreated }: NewCollageFormProps
     setIsUploading(true);
 
     try {
-      // Upload main image
       const uploadUrl = await generateUploadUrl();
       const uploadResponse = await fetch(uploadUrl, {
         method: "POST",
@@ -269,7 +267,6 @@ export function NewCollageForm({ onBack, onCollageCreated }: NewCollageFormProps
 
       const { storageId } = await uploadResponse.json();
 
-      // Upload product images
       const productsWithImages = await Promise.all(
         validProducts.map(async (product) => {
           let imageId: Id<"_storage"> | undefined = undefined;
@@ -301,7 +298,6 @@ export function NewCollageForm({ onBack, onCollageCreated }: NewCollageFormProps
         })
       );
 
-      // Filter advanced options to only include non-default values
       const filteredEntries: Record<string, string | boolean | undefined> = {};
       Object.entries(advancedOptions).forEach(([key, value]) => {
         if (key === 'showLabels' && value !== true) {
@@ -316,7 +312,6 @@ export function NewCollageForm({ onBack, onCollageCreated }: NewCollageFormProps
       });
       const filteredAdvancedOptions = filteredEntries as Partial<AdvancedOptions>;
 
-      // Create collage
       await createCollage({
         originalImageId: storageId,
         products: productsWithImages,

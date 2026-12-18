@@ -47,9 +47,7 @@ ${products.map(p => `- Product: "${p.name}" (spell exactly as shown)
 
 Work EXCLUSIVELY with this uploaded image and extract/highlight/stylize ONLY the specific items listed above that are actually visible in this particular photo.`;
 
-  // Add advanced options if provided
   if (advancedOptions) {
-    // Visual Style
     if (advancedOptions.colorPalette && advancedOptions.colorPalette !== 'default') {
       const colorMap: Record<string, string> = {
         'vibrant': 'bright, bold colors with high contrast',
@@ -73,7 +71,6 @@ Work EXCLUSIVELY with this uploaded image and extract/highlight/stylize ONLY the
       prompt += `\n\nMood: Create a ${moodMap[advancedOptions.mood] || advancedOptions.mood} aesthetic.`;
     }
 
-    // Typography and Labels
     if (advancedOptions.showLabels === false) {
       prompt += `\n\nText Labels: Do NOT include any text labels or brand names in the collage. Focus purely on visual elements and imagery.`;
     } else {
@@ -99,7 +96,6 @@ Work EXCLUSIVELY with this uploaded image and extract/highlight/stylize ONLY the
       }
     }
 
-    // Layout
     if (advancedOptions.layout && advancedOptions.layout !== 'default') {
       const layoutMap: Record<string, string> = {
         'grid': 'organized in a clean grid pattern',
@@ -120,7 +116,6 @@ Work EXCLUSIVELY with this uploaded image and extract/highlight/stylize ONLY the
       prompt += `\n\nSpacing: Use ${spacingMap[advancedOptions.spacing] || advancedOptions.spacing}.`;
     }
 
-    // Background
     if (advancedOptions.background && advancedOptions.background !== 'default') {
       const backgroundMap: Record<string, string> = {
         'white': 'clean white background',
@@ -136,7 +131,6 @@ Work EXCLUSIVELY with this uploaded image and extract/highlight/stylize ONLY the
       prompt += `\n\nTexture: Add subtle texture overlays to give the collage a tactile, handmade feel.`;
     }
 
-    // Special Effects
     if (advancedOptions.decorativeElements) {
       prompt += `\n\nDecorative Elements: Include tasteful decorative elements like stars, hearts, doodles, or geometric shapes.`;
     }
@@ -151,7 +145,6 @@ Work EXCLUSIVELY with this uploaded image and extract/highlight/stylize ONLY the
     }
   }
 
-  // Always include final requirements and restrictions
   prompt += `\n\nFINAL REQUIREMENTS:
 - Include handwritten-style labels with these exact brand names and product names as provided above
 - Make it look like a professional fashion mood board with a clean layout, good typography, and stylish presentation
@@ -250,24 +243,19 @@ export const createCollage = mutation({
     })),
     style: v.string(),
     advancedOptions: v.optional(v.object({
-      // Visual Style
       colorPalette: v.optional(v.string()),
       mood: v.optional(v.string()),
 
-      // Typography
       textStyle: v.optional(v.string()),
       showLabels: v.optional(v.boolean()),
       labelPlacement: v.optional(v.string()),
 
-      // Layout
       layout: v.optional(v.string()),
       spacing: v.optional(v.string()),
 
-      // Background
       background: v.optional(v.string()),
       texture: v.optional(v.boolean()),
 
-      // Special Effects
       decorativeElements: v.optional(v.boolean()),
       borderStyle: v.optional(v.string()),
     })),
@@ -293,7 +281,6 @@ export const createCollage = mutation({
       advancedOptions: args.advancedOptions,
     });
 
-    // Insert products
     for (const product of args.products) {
       await ctx.db.insert("products", {
         collageId,
@@ -301,7 +288,6 @@ export const createCollage = mutation({
       });
     }
 
-    // Schedule AI generation
     await ctx.scheduler.runAfter(0, internal.collages.generateCollage, {
       collageId,
     });
@@ -324,7 +310,6 @@ export const generateUploadUrl = mutation({
 export const generateCollage = internalAction({
   args: { collageId: v.id("collages") },
   handler: async (ctx, args) => {
-    // Call the Node.js action for Google AI generation
     await ctx.runAction(internal.googleAI.generateCollageWithGoogle, {
       collageId: args.collageId,
     });

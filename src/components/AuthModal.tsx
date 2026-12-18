@@ -12,7 +12,6 @@ interface AuthModalProps {
 export function AuthModal({ isOpen, onClose }: AuthModalProps) {
   const loggedInUser = useQuery(api.auth.loggedInUser);
 
-  // Auto-close modal when user successfully authenticates
   useEffect(() => {
     if (loggedInUser && isOpen) {
       onClose();
